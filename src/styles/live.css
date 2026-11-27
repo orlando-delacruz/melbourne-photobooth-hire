@@ -312,14 +312,14 @@
   overflow-wrap: anywhere;
 }
 .card-ribbon {
-  width: 5.25rem;
-  height: 5.25rem;
+  width: 7rem;
+  height: 7rem;
   object-fit: contain;
 }
 @media (width < 640px) {
   .card-ribbon {
-    width: 7rem;
-    height: 7rem;
+    width: 8rem;
+    height: 8rem;
   }
 }
 .card-title {
@@ -605,6 +605,27 @@ body.page-home .card--light {
 }
 body.page-home .card--light .card-title {
   color: var(--color-ink);
+}
+
+/* ── Package cards: every card carries the accent border ────────── */
+/* Client direction: the coral border belongs to all package cards, not
+   only the featured headliner (which keeps its champagne background, top
+   hairline and badge treatment). Scoped to the two package surfaces so
+   service cards are untouched. Values match the featured light treatment,
+   so featured cards render unchanged. */
+[aria-labelledby="packages-heading"] .card--light,
+[aria-labelledby="packages-list"] .card--light {
+  border-color: var(--color-coral);
+  box-shadow:
+    0 0 0 1px var(--color-coral),
+    var(--elevation-2);
+}
+[aria-labelledby="packages-heading"] .card--light:hover,
+[aria-labelledby="packages-list"] .card--light:hover {
+  border-color: var(--color-coral-strong);
+  box-shadow:
+    0 0 0 1px var(--color-coral-strong),
+    var(--elevation-2);
 }
 
 /* ── Package cards: all text black ────────────────────────────────── */
@@ -2402,6 +2423,70 @@ body:has(.trust-strip) .hero {
 .addon p {
   margin: 0;
   color: var(--color-ink-soft);
+}
+/* Featured add-on: full-width headliner row above the rest. Same coral
+   ring and champagne tint as the featured package cards. */
+.addon-feature {
+  grid-column: 1 / -1;
+}
+.addon--featured {
+  border-color: var(--color-coral);
+  box-shadow:
+    0 0 0 1px var(--color-coral),
+    var(--elevation-2);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    var(--color-ivory) 70%,
+    var(--color-ivory-deep)
+  );
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.addon--featured::before {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-coral) 20%,
+    var(--color-coral) 80%,
+    transparent
+  );
+}
+.addon--featured:hover {
+  border-color: var(--color-coral-strong);
+  box-shadow:
+    0 0 0 1px var(--color-coral-strong),
+    var(--elevation-2);
+}
+.addon--featured .addon-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+.addon--featured h3 {
+  font-size: var(--text-h2);
+}
+.addon--featured p {
+  max-width: 60rem;
+}
+@media (min-width: 700px) {
+  .addons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .addon--featured {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-lg);
+    align-items: start;
+  }
+  .addon--featured .addon-icon {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .addons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .policies {
   display: grid;

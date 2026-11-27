@@ -96,6 +96,7 @@ export default function InquiryForm({
     defaultValues: {
       service: initialService ?? "",
       package: initialPackage ?? "",
+      rovingPhotographer: "no",
     },
   });
 
@@ -194,6 +195,7 @@ export default function InquiryForm({
           form_name: "event_enquiry",
           service: values.service,
           package: values.package,
+          roving_photographer: values.rovingPhotographer,
         });
         resetTurnstile();
         setPhase("received");
@@ -442,6 +444,44 @@ export default function InquiryForm({
               </select>
             </div>
           </div>
+
+          <fieldset className="iq-field iq-field--wide iq-radio-group">
+            <legend className="iq-label">
+              Add a Must Try Roving Photographer?{" "}
+              <span className="iq-req" aria-hidden="true">
+                *
+              </span>
+            </legend>
+            <p className="iq-hint" id="inquiry-roving-hint">
+              Great deal — special bundle price: add a roving photographer to any photobooth
+              hire for only $130 per hour.
+            </p>
+            <div className="iq-radio-options">
+              <label className="iq-radio" htmlFor="inquiry-roving-yes">
+                <input
+                  className="iq-radio-input"
+                  id="inquiry-roving-yes"
+                  type="radio"
+                  value="yes"
+                  aria-describedby="inquiry-roving-hint"
+                  {...register("rovingPhotographer")}
+                />
+                <span>Yes</span>
+              </label>
+              <label className="iq-radio" htmlFor="inquiry-roving-no">
+                <input
+                  className="iq-radio-input"
+                  id="inquiry-roving-no"
+                  type="radio"
+                  value="no"
+                  aria-describedby="inquiry-roving-hint"
+                  {...register("rovingPhotographer")}
+                />
+                <span>No</span>
+              </label>
+            </div>
+            <FieldError id="inquiry-roving-error" message={errors.rovingPhotographer?.message} />
+          </fieldset>
 
           <div className="iq-field iq-field--wide">
             <label className="iq-label" htmlFor="inquiry-message">

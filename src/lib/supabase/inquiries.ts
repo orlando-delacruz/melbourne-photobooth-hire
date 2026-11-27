@@ -18,6 +18,7 @@ function rowToInquiry(row: {
   venue: string | null;
   service: string | null;
   package: string | null;
+  roving_photographer: boolean | null;
   message: string | null;
   created_at: string;
 }): AdminInquiry {
@@ -31,6 +32,7 @@ function rowToInquiry(row: {
     venue: row.venue ?? undefined,
     service: row.service ?? undefined,
     package: row.package ?? undefined,
+    rovingPhotographer: row.roving_photographer ? "yes" : "no",
     message: row.message ?? undefined,
     submittedAt: row.created_at,
   };

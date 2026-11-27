@@ -27,6 +27,10 @@ export const inquirySchema = z.object({
   // CMS modules (DEC-036), resolved by the Contact page into option names.
   service: z.string().trim().max(200, "Service is too long.").optional(),
   package: z.string().trim().max(200, "Package is too long.").optional(),
+  // Must Try roving photographer add-on (client-confirmed, DEC-062): required
+  // Yes/No radio, preselected to No so the form is never blocked. Missing
+  // values from older clients default to No on the server.
+  rovingPhotographer: z.enum(["yes", "no"], { error: "Choose Yes or No." }).default("no"),
   message: z.string().trim().optional(),
 });
 

@@ -1,0 +1,23 @@
+---
+/**
+ * Homepage roving-photographer spotlight: the same featured add-on card as
+ * /packages, rendered statically right after the homepage packages grid.
+ * No heading, no CTA, no new copy — it reads the same CMS row.
+ */
+import { addonIconSvg } from "../live/addonIcons";
+
+interface Props {
+  id: string;
+  name: string;
+  detail: string;
+}
+const { id, name, detail } = Astro.props;
+---
+
+<section class="section addon-spotlight" aria-label={`${name} add-on`}>
+  <article class="addon addon--featured">
+    <span class="addon-icon" aria-hidden="true" set:html={addonIconSvg(id)} />
+    <h3>{name}</h3>
+    <p>{detail}</p>
+  </article>
+</section>

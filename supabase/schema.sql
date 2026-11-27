@@ -172,6 +172,7 @@ create table if not exists public.inquiries (
   guests text check (guests is null or char_length(guests) <= 60),
   service text check (service is null or char_length(service) <= 200),
   package text check (package is null or char_length(package) <= 200),
+  roving_photographer boolean not null default false,
   message text check (message is null or char_length(message) <= 6000),
   created_at timestamptz not null default now()
 );

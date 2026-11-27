@@ -10,7 +10,7 @@ import type { CmsIconName } from "../../lib/cms/icons";
 export type LiveCardIcon = CmsIconName;
 
 /** Image badges beside the package heading.
- * Right-sized WebP (rendered 84px desktop, 112px mobile) with 2x for retina.
+ * Right-sized WebP (rendered 112px desktop, 128px mobile) with 2x for retina.
  * PNG originals kept on disk unreferenced as fallback history. */
 const CARD_BADGE_IMAGES: Record<
   Exclude<PackageCardBadge, "none">,
@@ -164,7 +164,7 @@ export default function LiveCard({
               className="card-ribbon"
               src={CARD_BADGE_IMAGES[cardBadge].src}
               srcSet={CARD_BADGE_IMAGES[cardBadge].srcSet}
-              sizes="(width < 640px) 112px, 84px"
+              sizes="(width < 640px) 128px, 112px"
               width={CARD_BADGE_IMAGES[cardBadge].width}
               height={CARD_BADGE_IMAGES[cardBadge].height}
               alt={CARD_BADGE_IMAGES[cardBadge].alt}

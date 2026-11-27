@@ -198,6 +198,45 @@
   resize: vertical;
 }
 
+/* ── Radio group (Must Try roving photographer add-on) ─────────────── */
+
+.iq-radio-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.iq-radio-group .iq-label {
+  padding: 0;
+}
+.iq-radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+}
+.iq-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 3rem;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.iq-radio-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.iq-radio-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Turnstile: Cloudflare's widget defaults to a fixed 300px width, wider than
  * the form/modal inner width on a 320px phone. The widget renders flexibly
  * (see the islands); these rules are a defensive clamp so nothing overflows

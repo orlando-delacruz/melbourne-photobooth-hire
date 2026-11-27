@@ -251,7 +251,7 @@ Choices not ready to be made are documented as unresolved — never as accepted 
 
 ## 21. Current Decision Register
 
-Sixty-one decision records exist (DEC-001 through DEC-061). Existing selections, requirements, and architectural directions stated in `docs/TECH-STACK.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, and the other owning documents remain **documented choices**, not decision records, and are not retroactively treated as entries here. The repository remains the source of what is actually implemented.
+Sixty-two decision records exist (DEC-001 through DEC-062). Existing selections, requirements, and architectural directions stated in `docs/TECH-STACK.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, and the other owning documents remain **documented choices**, not decision records, and are not retroactively treated as entries here. The repository remains the source of what is actually implemented.
 
 | ID      | Title                                                    | Status     | Date       |
 | ------- | -------------------------------------------------------- | ---------- | ---------- |
@@ -316,6 +316,7 @@ Sixty-one decision records exist (DEC-001 through DEC-061). Existing selections,
 | DEC-059 | OG image equals hero image per page; shared sitemap registry; heading/H1/404 hygiene | Accepted | 2026-10-09 |
 | DEC-060 | Wedding + Corporate occasion pages on the booth content shape | Accepted | 2026-10-09 |
 | DEC-061 | Persisted OG image dimensions; per-page OG/keyword variants in seeders | Accepted | 2026-10-09 |
+| DEC-062 | "Must Try" roving photographer: enquiry radio + package/add-on copy | Accepted | 2026-11-27 |
 
 ### DEC-001 — Phase 1 Astro skeleton and tooling baseline
 
@@ -1392,6 +1393,23 @@ Future records are appended here in ID order with status and date kept current.
 - **Related documents:** DEC-059, DEC-060, `docs/seo/PHASE-1.md` (§3 keyword map).
 - **Supersedes / Superseded by:** — Extends DEC-059.
 - **Open questions or follow-up:** Run `migration-seo-og-dims.sql` on production; GSC/social-debugger spot check post-deploy.
+
+### DEC-062 — "Must Try" roving photographer: enquiry radio + package/add-on copy
+
+- **ID:** DEC-062
+- **Title:** "Must Try" roving photographer: enquiry radio + package/add-on copy
+- **Status:** Accepted
+- **Date:** 2026-11-27
+- **Context:** The client asked for a pre-booking "Must Try" roving photographer option: a Yes/No radio on the enquiry form, the line "Must Try – Roving Photographer: Add-on, Great Deal" on every package card, "Final pricing is confirmed at enquiry." as the homepage packages introduction, and the "Level Up Your Experience – Add a Roving Photographer!" marketing copy placed in the /packages add-ons section.
+- **Decision:**
+  1. New required `rovingPhotographer` Yes/No radio on the enquiry form (`src/lib/validation/inquiry.ts`, `src/components/islands/InquiryForm.tsx`), preselected to No so the form is never blocked; stored as non-nullable boolean `roving_photographer` default false (`supabase/migration-inquiry-roving-photographer.sql`, `schema.sql` + `database.types.ts` aligned); shown in Admin → Inquiries and forwarded to EmailJS as `roving_photographer` ("Yes"/"No"). The EmailJS dashboard template needs one manual line — `Roving Photographer: {{roving_photographer}}` — so the answer reaches Gmail.
+  2. CMS copy (live database, applied 2026-11-27): homepage `packagesHeading.lede` set to "Final pricing is confirmed at enquiry."; the Must Try line appended to all 9 package `inclusions` (including the Photographer W/ Instant Print card, per operator choice); /packages `addonsHeading` set to Popular Add-Ons / the Level Up title / the Take-your-event-coverage lede; the `professional-photography` add-on row renamed to "Roving Photographer" with the More-coverage detail (id kept, so the camera icon is unchanged).
+- **Alternatives considered:** Optional (unanswered-allowed) radio — rejected (operator chose required with No default). Excluding the photographer package card from the Must Try line — rejected (operator chose all 9 cards). A free-text add-on field instead of Yes/No — rejected (client asked for a radio; a boolean keeps admin/EmailJS reporting plain).
+- **Rationale:** Follows the DEC-036 pattern (CMS-driven options, server re-validation, admin visibility, EmailJS forward); smallest change that answers all four client asks with no new dependencies.
+- **Consequences:** `migration-inquiry-roving-photographer.sql` must run in the Supabase SQL editor BEFORE the matching code is deployed — until then, submissions fail at insert with a 503 (validation itself already accepts the field). Seed/mock fallbacks were left unchanged; fresh environments show pre-existing fallback copy until the CMS rows are saved.
+- **Related documents:** DEC-026, DEC-031, DEC-036.
+- **Supersedes / Superseded by:** — Extends DEC-036.
+- **Open questions or follow-up:** Run the migration on production; add the `{{roving_photographer}}` line to the EmailJS template; submit one Yes and one No test enquiry (coordinates a real Gmail send — ask before sending).
 
 ## 22. Related Documentation
 

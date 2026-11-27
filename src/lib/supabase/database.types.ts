@@ -135,6 +135,7 @@ export type Database = {
           mobile: string | null;
           name: string;
           package: string | null;
+          roving_photographer: boolean;
           service: string | null;
           venue: string | null;
         };
@@ -149,6 +150,7 @@ export type Database = {
           mobile?: string | null;
           name: string;
           package?: string | null;
+          roving_photographer?: boolean;
           service?: string | null;
           venue?: string | null;
         };
@@ -163,6 +165,7 @@ export type Database = {
           mobile?: string | null;
           name?: string;
           package?: string | null;
+          roving_photographer?: boolean;
           service?: string | null;
           venue?: string | null;
         };

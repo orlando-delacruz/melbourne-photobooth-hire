@@ -143,6 +143,7 @@ export const POST: APIRoute = async ({ request }) => {
     venue: data.venue?.trim() ? data.venue : null,
     service: data.service?.trim() ? data.service : null,
     package: data.package?.trim() ? data.package : null,
+    roving_photographer: data.rovingPhotographer === "yes",
     message: data.message?.trim() ? data.message : null,
   });
   if (error) {
@@ -163,6 +164,7 @@ export const POST: APIRoute = async ({ request }) => {
     photobooth: data.service ?? "",
     service: data.service ?? "",
     package: data.package ?? "",
+    roving_photographer: data.rovingPhotographer === "yes" ? "Yes" : "No",
     message: data.message ?? "",
   });
   if (!emailResult.ok) {

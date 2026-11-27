@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeAddonSpotlight from "../components/home/HomeAddonSpotlight.astro";
 import Hero from "../components/Hero.astro";
 import TrustStrip from "../components/TrustStrip.astro";
 import LiveServicesSection from "../components/islands/LiveServicesSection";
@@ -122,6 +123,19 @@ const DEFERRED = { rootMargin: "0px 0px -20% 0px" };
       packagesCompareLabel: home.packagesCompareLabel,
     }}
   />
+
+  {(() => {
+    const spotlight = cmsPages.packages.addOns.find(
+      (addOn) => addOn.id === "professional-photography",
+    );
+    return spotlight ? (
+      <HomeAddonSpotlight
+        id={spotlight.id}
+        name={spotlight.name}
+        detail={spotlight.detail}
+      />
+    ) : null;
+  })()}
 
   <LiveServicesSection
     client:visible={DEFERRED}

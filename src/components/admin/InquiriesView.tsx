@@ -103,6 +103,10 @@ export default function InquiriesView() {
             <DetailRow label="Venue" value={selected.venue ?? ""} />
             <DetailRow label="Service" value={selected.service ?? ""} />
             <DetailRow label="Package" value={selected.package ?? ""} />
+            <DetailRow
+              label="Roving photographer"
+              value={selected.rovingPhotographer === "yes" ? "Yes" : "No"}
+            />
             <DetailRow label="Message" value={selected.message ?? ""} />
           </dl>
           <p className="ad-inquiry-actions">
